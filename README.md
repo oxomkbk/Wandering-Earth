@@ -15,7 +15,7 @@
 
 [中文](#中文) · [English](#english)
 
-<sub>by <a href="https://github.com/oxomkbk">@oxomkbk</a></sub>
+<sub>by <a href="https://github.com/oxomkbk">@oxomkbk</a> · <a href="https://human.rlybtd.com/31333.html">原文链接 / Original article</a></sub>
 
 </div>
 
