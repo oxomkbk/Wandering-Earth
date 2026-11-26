@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>流浪地球 · 宇宙场景 / Three.js</title>
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">
+{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/jsm/"}}
+</script>
+</head>
+<body>
+<div id="app">
+  <canvas id="stage"></canvas>
+
+  <div id="letterbox" class="off"><i class="bar top"></i><i class="bar bottom"></i></div>
+
+  <header id="topbar">
+    <div class="brand"><b>流浪地球</b><span class="sep">/</span><span class="sub">宇宙场景 · Three.js 实时版</span></div>
+    <div class="status" id="status">初始化…</div>
+  </header>
+
+  <aside id="panel">
+    <div class="pnl-head">
+      <div class="pnl-title">场景控制台</div>
+      <button id="collapse" title="折叠面板">−</button>
+    </div>
+    <div class="pnl-body">
+      <section>
+        <h2>机位 <span>CAMERAS · 17</span></h2>
+        <div id="cams" class="cams"></div>
+      </section>
+      <section>
+        <h2>图层 <span>LAYERS</span></h2>
+        <div class="layer-actions"><button data-layer-all="1">全开</button><button data-layer-all="0">全关</button></div>
+        <div id="layers" class="layers"></div>
+      </section>
+      <section>
+        <h2>渲染 <span>RENDER</span></h2>
+        <div id="toggles" class="toggles"></div>
+        <div class="slider-row"><label>曝光 <b id="expVal">0.00</b></label>
+          <input id="exposure" type="range" min="-1.5" max="1.5" step="0.05" value="0"></div>
+        <div class="slider-row"><label>辉光强度 <b id="bloomVal">0.38</b></label>
+          <input id="bloomStrength" type="range" min="0" max="2" step="0.05" value="0.38"></div>
+      </section>
+      <section class="about">
+        <h2>关于 <span>ABOUT</span></h2>
+        <p>源工程 <code>The_Wandering_Earth_V10_Protected.blend</code>。几何按「顶层集合 × 材质」合并导出，顶点数与原场景一致；程序化材质、体积星云与辉光在浏览器端补偿重建。</p>
+      </section>
+    </div>
+  </aside>
+
+  <footer id="footer">
+    <span id="hint">拖拽环绕 · 滚轮缩放 · 右键平移 · 数字键 1–9 切换机位 · R 复位</span>
+    <span id="perf">—</span>
+  </footer>
+
+  <div id="loading">
+    <div class="l-box">
+      <div class="l-kicker">THE WANDERING EARTH / WEBGL</div>
+      <div class="l-title">正在载入宇宙场景</div>
+      <div class="l-sub" id="lsub">连接资源…</div>
+      <div class="l-track"><div class="l-fill" id="lfill"></div></div>
+      <div class="l-note" id="lnote">首次载入需解压约 2.5 万个网格实例合并后的几何</div>
+    </div>
+  </div>
+</div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

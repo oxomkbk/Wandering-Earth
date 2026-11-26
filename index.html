@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>流浪地球 · 宇宙场景 / Three.js</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">
+{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/jsm/"}}
+</script>
+</head>
+<body>
+<div id="app">
+  <canvas id="stage"></canvas>
+
+  <header id="topbar">
+    <div class="brand">
+      <svg class="emblem" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="9.5" fill="none" stroke="currentColor" stroke-width="1"/>
+        <ellipse cx="16" cy="16" rx="14.5" ry="4.2" fill="none" stroke="currentColor" stroke-width=".8" transform="rotate(-24 16 16)"/>
+        <path d="M22.5 9.5 29 3" stroke="var(--ice)" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="16" cy="16" r="1.6" fill="var(--ice)"/>
+      </svg>
+      <div class="brand-txt"><b>流浪地球</b><span>THE WANDERING EARTH · 行星发动机指挥界面</span></div>
+    </div>
+    <div class="telemetry">
+      <div class="tm"><label>主推力 THRUST</label><b id="tmThrust">—</b></div>
+      <div class="tm"><label>在线发动机 ENGINES</label><b id="tmEngines">—</b></div>
+      <div class="tm"><label>地心距 RANGE · KM</label><b id="tmDist">—</b></div>
+      <div class="tm"><label>观测时钟 CLOCK</label><b id="tmClock">—</b></div>
+    </div>
+    <div class="status" id="status">初始化…</div>
+  </header>
+
+  <aside id="panel">
+    <div class="pnl-head">
+      <div class="pnl-title"><i class="dot"></i>场景控制台<span>SCENE CONSOLE</span></div>
+      <button id="collapse" title="折叠面板" aria-label="折叠面板"><svg viewBox="0 0 12 12"><path d="M7.5 2 3.5 6l4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button>
+    </div>
+    <div class="pnl-body">
+      <section>
+        <h2>机位 <span id="camCount">CAMERAS · 17</span></h2>
+        <div id="cams" class="cams"></div>
+      </section>
+      <section>
+        <h2>图层 <span>LAYERS</span></h2>
+        <div class="layer-actions"><button data-layer-all="1">全部显示</button><button data-layer-all="0">全部隐藏</button></div>
+        <div id="layers" class="layers"></div>
+      </section>
+      <section>
+        <h2>渲染 <span>RENDER</span></h2>
+        <div id="quality" class="seg">
+          <button data-q="auto">自适应</button><button data-q="high">高</button><button data-q="medium">中</button><button data-q="low">低</button>
+        </div>
+        <button id="igniteBtn" class="action"><i></i><span>发动机点火序列<small>ENGINE IGNITION · I</small></span></button>
+        <div id="toggles" class="toggles"></div>
+        <div class="slider-row"><label>曝光 <b id="expVal">+0.00 EV</b></label>
+          <input id="exposure" type="range" min="-1.5" max="1.5" step="0.05" value="0"></div>
+        <div class="slider-row"><label>辉光强度 <b id="bloomVal">0.55</b></label>
+          <input id="bloomStrength" type="range" min="0" max="2" step="0.05" value="0.55"></div>
+      </section>
+      <section class="about">
+        <h2>关于 <span>ABOUT</span></h2>
+        <p>源工程 <code>The_Wandering_Earth_V10_Protected.blend</code>。全部 Blender 几何原样保留，经空间分块与多级 LOD 流式载入；材质、体积星云、大气散射与发动机等离子在浏览器端实时计算。</p>
+        <p class="keys"><kbd>1</kbd>–<kbd>0</kbd> 机位　<kbd>←</kbd><kbd>→</kbd> 前后　<kbd>R</kbd> 复位　<kbd>H</kbd> 隐藏界面　<kbd>F</kbd> 全屏　<kbd>I</kbd> 点火　<kbd>Space</kbd> 巡游</p>
+      </section>
+    </div>
+  </aside>
+
+  <div id="events"></div>
+
+  <div id="shot">
+    <div class="shot-idx"><b id="shotIdx">01</b><span id="shotTotal">/ 17</span></div>
+    <div class="shot-txt"><div id="shotName">—</div><div id="shotEn">—</div></div>
+  </div>
+
+  <footer id="footer">
+    <span id="hint">拖拽环绕 · 滚轮推拉 · 右键平移</span>
+    <span class="pos" id="tmPos">—</span>
+    <span id="stream"></span>
+    <span id="perf">
+      <span class="pf fps"><b id="pfFps">--</b><small>FPS</small></span>
+      <span class="pf"><b id="pfMs">--</b><small>MS</small></span>
+      <span class="pf"><b id="pfTris">--</b><small>TRIS</small></span>
+      <span class="pf"><b id="pfCalls">--</b><small>CALLS</small></span>
+      <span class="pf"><b id="pfRes">--</b><small>RENDER</small></span>
+      <span class="pf"><b id="pfTier">--</b><small>画质</small></span>
+    </span>
+  </footer>
+
+  <div id="loading">
+    <div class="l-box">
+      <div class="l-kicker">UNITED EARTH GOVERNMENT · NAVIGATOR LINK</div>
+      <div class="l-title">流浪地球<span>宇宙场景</span></div>
+      <div class="l-row"><div class="l-sub" id="lsub">连接资源…</div><div class="l-pct"><b id="lpct">000</b>%</div></div>
+      <div class="l-track"><div class="l-fill" id="lfill"></div></div>
+      <div class="l-note" id="lnote">首屏只需基础几何，全精度细节在后台流式补齐</div>
+    </div>
+  </div>
+</div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
